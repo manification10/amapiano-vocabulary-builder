@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { categoryLabels, path } from '../lib/site';
+
+interface Props {
+  entry: CollectionEntry<'terms'>;
+}
+
+const { entry } = Astro.props;
+const { name, summary, category, aliases, tags, sources, videos } = entry.data;
+const categoryLabel = categoryLabels[category];
+---
+
+<article
+  class="term-card"
+  data-term-card
+  data-term={name.toLowerCase()}
+  data-aliases={aliases.join(' ').toLowerCase()}
+  data-summary={summary.toLowerCase()}
+  data-tags={tags.join(' ').toLowerCase()}
+  data-category={category}
+>
+  <a class="term-card-link" href={path(`terms/${entry.id}/`)}>
+    <div class="term-card-top">
+      <span class={`badge badge-${category}`}>{categoryLabel}</span>
+      {videos.length > 0 && (
+        <span class="video-flag" aria-label={`${videos.length} video${videos.length === 1 ? '' : 's'}`}>
+          ▶ {videos.length}
+        </span>
+      )}
+    </div>
+    <h3>{name}</h3>
+    <p>{summary}</p>
+    <div class="term-card-foot">
+      <span>{sources.length} source{sources.length === 1 ? '' : 's'}</span>
+      {aliases.length > 0 && (
+        <span>{aliases.length} alias{aliases.length === 1 ? '' : 'es'}</span>
+      )}
+      <span class="term-card-arrow" aria-hidden="true">→</span>
+    </div>
+  </a>
+</article>

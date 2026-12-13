@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { categories, path, site } from '../lib/site';
+---
+
+<BaseLayout
+  title="About"
+  description="How the Amappiano Vocabulary Builder is sourced, what Phase 1 includes, and how credit and corrections work."
+>
+  <article class="page">
+    <div class="wrap page-narrow prose">
+      <p class="eyebrow">About</p>
+      <h1>A glossary built in public.</h1>
+      <p class="lede">
+        Amappiano is a sourced vocabulary project for Amapiano dance and culture. It starts with the
+        words people use, not with viral clips stripped of context.
+      </p>
+
+      <h2>Why "Amappiano"?</h2>
+      <p>
+        The product is called <strong>Amappiano</strong>. The music genre is spelled
+        <strong>Amapiano</strong>. The extra "p" is a product name, not a claim about the genre. Every
+        definition and category uses the standard genre spelling.
+      </p>
+
+      <h2>What Phase 1 includes</h2>
+      <p>
+        A searchable glossary of {categories.length} categories: dance steps, styles, production
+        terms, slang, and culture. Each published entry has a plain-language summary, aliases where
+        they exist, at least one credible source, and optional links to demonstration videos.
+      </p>
+      <ul>
+        {categories.map((category) => (
+          <li><strong>{category.label}:</strong> {category.blurb}</li>
+        ))}
+      </ul>
+
+      <h2>What is not here yet</h2>
+      <p>
+        Phase 1 does not include embedded videos, clip timing, or full momentum and origin profiles.
+        Those arrive in later phases. A term can be published without a video; a video never
+        substitutes for a source.
+      </p>
+
+      <h2>Sourcing standard</h2>
+      <p>
+        Prefer primary reporting, public broadcasters, established music press, producer or artist
+        interviews, and academic work. Treat community wikis and social posts as leads, not as final
+        evidence. When a claim is disputed, the entry says so instead of picking a tidy answer.
+      </p>
+
+      <h2>Credit and video policy</h2>
+      <p>
+        Videos are linked, not downloaded or rehosted. Each link names the creator or publisher when
+        known and points to the original post. If a creator asks for a link to be removed, remove it.
+        Song-tied challenges credit the artist, the choreographer where known, and the dancers who
+        made the clip spread.
+      </p>
+
+      <h2>Corrections</h2>
+      <p>
+        This is a living glossary. If a definition is wrong, a source is weak, or a term is missing,
+        open an issue in the repository with a link. Corrections are part of the public record.
+      </p>
+
+      <div class="button-row">
+        <a class="button button-primary" href={site.repo} rel="noopener noreferrer" target="_blank">
+          View the repository
+        </a>
+        <a class="button button-ghost" href={path('/')}>Browse the glossary</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

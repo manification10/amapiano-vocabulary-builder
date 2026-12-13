@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import { path, site } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const siteOrigin = Astro.site ?? new URL('https://manification10.github.io');
+const canonical = new URL(Astro.url.pathname, siteOrigin).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={path('favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#f6f0e6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href={path('/')} aria-label={`${site.name} home`}>
+          <span class="wordmark-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path
+                d="M11 27V14M20 30V10M29 27V14"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+              />
+              <circle cx="20" cy="34" r="2.4" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="wordmark-text">
+            <span class="wordmark-name">Amappiano</span>
+            <span class="wordmark-sub">Vocabulary Builder</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a href={path('/')}>Glossary</a>
+          <a href={path('about/')}>About</a>
+          <a class="nav-repo" href={site.repo} rel="noopener noreferrer" target="_blank">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p><strong>Amappiano Vocabulary Builder.</strong> A sourced glossary for Amapiano dance and culture.</p>
+        <p class="footer-note">Videos link to their original creators. Nothing is rehosted.</p>
+      </div>
+    </footer>
+  </body>
+</html>

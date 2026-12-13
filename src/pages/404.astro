@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { path } from '../lib/site';
+---
+
+<BaseLayout title="Not found" description="That page is not in the glossary.">
+  <section class="page">
+    <div class="wrap page-narrow">
+      <p class="eyebrow">404</p>
+      <h1>That word is not in the glossary.</h1>
+      <p class="lede">The page may have moved, or the term may not exist yet.</p>
+      <a class="button button-primary" href={path('/')}>Back to the glossary</a>
+    </div>
+  </section>
+</BaseLayout>
