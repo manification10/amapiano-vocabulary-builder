@@ -1,0 +1,158 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { absoluteUrl, categoryLabels, path } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const terms = await getCollection('terms', ({ data }) => data.status === 'published');
+
+  return terms.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { name, aliases, category, summary, origin, tags, related, sources, videos } = entry.data;
+
+const allTerms = await getCollection('terms', ({ data }) => data.status === 'published');
+const byId = new Map(allTerms.map((term) => [term.id, term]));
+const relatedTerms = related.flatMap((id) => {
+  const term = byId.get(id);
+  return term ? [term] : [];
+});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm',
+  name,
+  description: summary,
+  url: absoluteUrl(`terms/${entry.id}/`),
+  inDefinedTermSet: absoluteUrl('/'),
+};
+---
+
+<BaseLayout title={name} description={summary}>
+  <article class="term-page">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={path('/')}>Glossary</a>
+        <span aria-hidden="true">/</span>
+        <span>{categoryLabels[category]}</span>
+      </nav>
+
+      <header class="term-header">
+        <span class={`badge badge-${category}`}>{categoryLabels[category]}</span>
+        <h1>{name}</h1>
+        <p class="lede">{summary}</p>
+
+        {aliases.length > 0 && (
+          <div class="alias-row">
+            <span class="meta-label">Also known as</span>
+            {aliases.map((alias) => <span class="alias-chip">{alias}</span>)}
+          </div>
+        )}
+
+        <dl class="term-facts">
+          {origin && (
+            <div>
+              <dt>Origin</dt>
+              <dd>{origin}</dd>
+            </div>
+          )}
+          <div>
+            <dt>Sources</dt>
+            <dd>{sources.length}</dd>
+          </div>
+          <div>
+            <dt>Videos</dt>
+            <dd>{videos.length}</dd>
+          </div>
+          {tags.length > 0 && (
+            <div>
+              <dt>Tags</dt>
+              <dd>{tags.join(', ')}</dd>
+            </div>
+          )}
+        </dl>
+      </header>
+
+      <div class="term-layout">
+        <div class="term-body prose">
+          <Content />
+        </div>
+
+        <aside class="term-aside" aria-label="Sources and videos">
+          {videos.length > 0 && (
+            <section class="aside-card" aria-labelledby="watch-heading">
+              <h2 id="watch-heading">Watch</h2>
+              <p class="aside-note">Links open the original post. Nothing is rehosted here.</p>
+              <ul class="video-list">
+                {videos.map((video) => (
+                  <li>
+                    <a href={video.url} rel="noopener noreferrer" target="_blank">
+                      <span class={`platform platform-${video.platform}`}>{video.platform}</span>
+                      <span class="video-label">{video.label}</span>
+                      {video.creator && <span class="video-creator">by {video.creator}</span>}
+                      {video.note && <span class="video-note">{video.note}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section class="aside-card" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Sources</h2>
+            <p class="aside-note">Every claim should trace back to one of these.</p>
+            <ul class="source-list">
+              {sources.map((source) => (
+                <li>
+                  <a href={source.url} rel="noopener noreferrer" target="_blank">
+                    <span class="source-label">{source.label}</span>
+                    {(source.publisher || source.date) && (
+                      <span class="source-meta">
+                        {[source.publisher, source.date].filter(Boolean).join(' · ')}
+                      </span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section class="aside-card aside-card-soft">
+            <h2>Momentum and origin</h2>
+            <p>
+              A fuller profile of where this term came from and how it spread is planned for Phase 3.
+            </p>
+          </section>
+        </aside>
+      </div>
+
+      {relatedTerms.length > 0 && (
+        <section class="related-section" aria-labelledby="related-heading">
+          <h2 id="related-heading">Related terms</h2>
+          <div class="related-grid">
+            {relatedTerms.map((term) => (
+              <a class="related-card" href={path(`terms/${term.id}/`)}>
+                <span class={`badge badge-${term.data.category}`}>
+                  {categoryLabels[term.data.category]}
+                </span>
+                <strong>{term.data.name}</strong>
+                <span>{term.data.summary}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div class="back-row">
+        <a class="button button-ghost" href={path('/')}>← Back to glossary</a>
+      </div>
+    </div>
+  </article>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</BaseLayout>

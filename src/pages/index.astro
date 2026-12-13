@@ -1,0 +1,276 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TermCard from '../components/TermCard.astro';
+import { absoluteUrl, categories, path, site } from '../lib/site';
+
+const terms = (await getCollection('terms', ({ data }) => data.status === 'published')).sort(
+  (a, b) => a.data.name.localeCompare(b.data.name),
+);
+
+const activeCategories = categories
+  .map((category) => ({
+    ...category,
+    count: terms.filter((term) => term.data.category === category.id).length,
+  }))
+  .filter((category) => category.count > 0);
+
+const total = terms.length;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: `${site.name} glossary`,
+  description: site.description,
+  url: absoluteUrl('/'),
+  hasDefinedTerm: terms.map((term) => ({
+    '@type': 'DefinedTerm',
+    name: term.data.name,
+    description: term.data.summary,
+    url: absoluteUrl(`terms/${term.id}/`),
+  })),
+};
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Phase 1 glossary</p>
+        <h1>The names behind the moves.</h1>
+        <p class="lede">
+          A sourced dictionary of Amapiano dance steps, styles, production terms, and scene slang.
+          Learn the vocabulary first. Video breakdowns come next.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#glossary">Browse {total} terms</a>
+          <a class="button button-ghost" href={path('about/')}>How it works</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Project principles">
+        <p class="panel-kicker">Built to be trusted</p>
+        <ul class="principle-list">
+          <li><span>Sourced</span> Every entry cites at least one credible source.</li>
+          <li><span>Credited</span> Videos link to the original creator, never a reupload.</li>
+          <li><span>Open</span> Corrections and additions happen in public.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="glossary-section" id="glossary">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The glossary</p>
+          <h2>Start with a word.</h2>
+        </div>
+        <p class="section-note">Search names, aliases, or plain-language summaries.</p>
+      </div>
+
+      <div class="search-bar" role="search">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+          <path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <label class="sr-only" for="search">Search the glossary</label>
+        <input
+          id="search"
+          type="search"
+          placeholder="Search a step, alias, or word"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="clear-search" class="search-clear" type="button" hidden>Clear</button>
+      </div>
+
+      <div class="filter-row" aria-label="Filter by category">
+        <button class="chip is-active" data-filter="all" type="button">
+          All <span class="chip-count">{total}</span>
+        </button>
+        {activeCategories.map((category) => (
+          <button class="chip" data-filter={category.id} type="button">
+            {category.label} <span class="chip-count">{category.count}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="results-row">
+        <p id="result-count" class="result-count" aria-live="polite">Showing {total} terms</p>
+        <p class="result-hint"><kbd>/</kbd> to search</p>
+      </div>
+
+      <div class="term-grid" id="term-grid">
+        {terms.map((term) => <TermCard entry={term} />)}
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title">No match yet.</p>
+        <p>Try a shorter word, an alias, or a different category.</p>
+        <button id="reset-search" class="button button-ghost" type="button">Reset filters</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="next-section">
+    <div class="wrap next-grid">
+      <div>
+        <p class="eyebrow">What comes next</p>
+        <h2>From vocabulary to momentum.</h2>
+        <p>
+          Phase 2 adds short video breakdowns and step timing. Phase 3 profiles where each term came
+          from and how it spread. Phase 4 turns the glossary into a daily Amapiano word.
+        </p>
+      </div>
+      <a class="next-card" href={path('about/')}>
+        <span class="next-card-kicker">Read the plan</span>
+        <span class="next-card-title">Scope, sources, and credit rules</span>
+        <span class="next-card-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('[data-term-card]'));
+    const chips = Array.from(document.querySelectorAll('[data-filter]'));
+    const searchInput = document.querySelector('#search');
+    const clearButton = document.querySelector('#clear-search');
+    const resultCount = document.querySelector('#result-count');
+    const emptyState = document.querySelector('#empty-state');
+    const resetButton = document.querySelector('#reset-search');
+
+    let activeFilter = 'all';
+
+    function normalize(value: string) {
+      return value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function readQuery() {
+      return searchInput instanceof HTMLInputElement ? searchInput.value.trim() : '';
+    }
+
+    function update() {
+      const query = normalize(readQuery());
+      let visible = 0;
+
+      for (const card of cards) {
+        const haystack = normalize(
+          [
+            card.getAttribute('data-term') || '',
+            card.getAttribute('data-aliases') || '',
+            card.getAttribute('data-summary') || '',
+            card.getAttribute('data-tags') || '',
+          ].join(' '),
+        );
+        const matchesText = query === '' || haystack.includes(query);
+        const matchesCategory =
+          activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
+        const show = matchesText && matchesCategory;
+
+        card.toggleAttribute('hidden', !show);
+        if (show) visible += 1;
+      }
+
+      if (resultCount) {
+        resultCount.textContent = `Showing ${visible} ${visible === 1 ? 'term' : 'terms'}`;
+      }
+
+      emptyState?.toggleAttribute('hidden', visible !== 0);
+
+      if (clearButton instanceof HTMLButtonElement && searchInput instanceof HTMLInputElement) {
+        clearButton.toggleAttribute('hidden', searchInput.value.length === 0);
+      }
+
+      const url = new URL(window.location.href);
+      if (query) {
+        url.searchParams.set('q', readQuery());
+      } else {
+        url.searchParams.delete('q');
+      }
+      if (activeFilter !== 'all') {
+        url.searchParams.set('category', activeFilter);
+      } else {
+        url.searchParams.delete('category');
+      }
+      window.history.replaceState({}, '', url);
+    }
+
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        activeFilter = chip.getAttribute('data-filter') || 'all';
+        for (const other of chips) {
+          other.classList.toggle('is-active', other === chip);
+        }
+        update();
+      });
+    }
+
+    if (searchInput instanceof HTMLInputElement) {
+      searchInput.addEventListener('input', update);
+    }
+
+    if (clearButton instanceof HTMLButtonElement) {
+      clearButton.addEventListener('click', () => {
+        if (searchInput instanceof HTMLInputElement) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        update();
+      });
+    }
+
+    if (resetButton instanceof HTMLButtonElement) {
+      resetButton.addEventListener('click', () => {
+        if (searchInput instanceof HTMLInputElement) {
+          searchInput.value = '';
+        }
+        activeFilter = 'all';
+        for (const chip of chips) {
+          chip.classList.toggle('is-active', chip.getAttribute('data-filter') === 'all');
+        }
+        update();
+      });
+    }
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+      ) {
+        return;
+      }
+      event.preventDefault();
+      if (searchInput instanceof HTMLInputElement) {
+        searchInput.focus();
+      }
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get('q');
+    const initialCategory = params.get('category');
+
+    if (initialQuery && searchInput instanceof HTMLInputElement) {
+      searchInput.value = initialQuery;
+    }
+
+    if (initialCategory) {
+      const chip = chips.find((item) => item.getAttribute('data-filter') === initialCategory);
+      if (chip) {
+        activeFilter = initialCategory;
+        for (const other of chips) {
+          other.classList.toggle('is-active', other === chip);
+        }
+      }
+    }
+
+    update();
+  </script>
+</BaseLayout>
