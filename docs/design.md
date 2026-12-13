@@ -160,7 +160,7 @@ A video can demonstrate several steps, and a step needs videos from several peop
 
 - There is no general-purpose, keyless TikTok search API. Scraping search results is brittle and against the platform's terms.
 - Discovery therefore uses public web search, creator profiles, and links people share. The agent may assemble a candidate list, but a human curates the final set and verifies every URL before it enters the repo.
-- TikTok oEmbed (`https://www.tiktok.com/oembed?url=<video-url>`) is public and keyless. It returns the author, title, and thumbnail for a public video.
+- TikTok oEmbed (`https://www.tiktok.com/oembed?url=<video-url>`) is public and keyless. In practice it may return only the embed HTML, not the author, title, or thumbnail. Treat every metadata field as best effort and require manual confirmation before publishing.
 - The official Display API requires app registration and user authorization. It is not worth it for an MVP.
 - Videos get deleted, made private, or region locked. Metadata must be cached and the UI must degrade gracefully.
 - Downloading and rehosting videos is not acceptable for this product.
@@ -189,9 +189,24 @@ AI assistance is allowed for drafting metadata (caption cleanup, suggested tags,
 - A submission issue template so viewers can paste a link without learning the repo.
 - Later: a reviewer role and a lightweight submission form that opens a PR on the contributor's behalf.
 
-## 8. MVP scope
+## 8. Delivery phases and current scope
 
-### In scope
+The project ships in phases. The current build is Phase 1 only.
+
+### Phase 1: glossary (current build)
+
+- Terms with aliases, category, short definition, notes, and cited sources.
+- Static pages, search and category filters, and an about page.
+- 10 to 15 sourced seed entries. Videos are not required yet.
+- Build-time schema validation and PR-based contributions.
+
+### Later phases
+
+- Phase 2: video-backed entries, creator credit, clip timestamps, breakdown view, curation CLI.
+- Phase 3: momentum and origin profiles, lineage, and cross-training bridges. See `docs/requirements/momentum-and-origin.md`.
+- Phase 4: submissions, review roles, takedown workflow, learning paths, and recommendations.
+
+### In scope for the full MVP
 
 - Static, mobile-first site with home, term pages, category and tag browse, creator browse (M2), about, and search.
 - 20 to 30 curated entries at launch, mostly dance steps plus a five-term production and slang glossary, each with at least one video, and the top 10 with at least two creators.
@@ -212,7 +227,7 @@ AI assistance is allowed for drafting metadata (caption cleanup, suggested tags,
 
 ## 9. Architecture and stack
 
-Proposed stack: Astro 5, TypeScript, Tailwind CSS, Astro content collections with Zod schemas, Pagefind for static search, deployed as static files.
+Proposed stack: Astro, TypeScript, a small hand-written CSS layer, Astro content collections with Zod schemas, and a static build. Tailwind is deferred until the component surface justifies it.
 
 Why:
 
@@ -220,7 +235,7 @@ Why:
 - SEO and share cards matter for a dictionary. Static pages with real content beat a client-rendered SPA.
 - No backend is needed for reading, so hosting is cheap and simple.
 - Zod gives one schema for both authoring and CI validation.
-- Pagefind indexes the built site with no search service.
+- Search starts as a client-side filter over a small build-time index. A static search index such as Pagefind can replace it when the glossary grows.
 - The interactive parts (video facade, clip chips, filters) are small islands, not the whole app.
 
 Rejected alternatives:
@@ -380,6 +395,7 @@ Resolved on 2026-12-13:
 5. Deploy: GitHub Pages as a project site, with a custom domain as a later option.
 6. Brand spelling: Amappiano is the product name; Amapiano is the genre alias used in metadata and search.
 7. Repo visibility: public from day one.
+8. Immediate build: glossary only. Terms, definitions, and sources ship first; videos, breakdowns, momentum profiles, and origin profiles are phased.
 
 Still open:
 
@@ -390,8 +406,9 @@ Still open:
 
 These are research leads, not definitions. Each must be confirmed with multiple creator videos before publishing.
 
-- Dance steps and challenges: Bhenga, Bacardi, Sgija, Pouncing Cat, Amapiano dance.
-- Styles and scene words: soulful, tech, groove, yanos.
+- Dance steps and challenges: Pouncing Cat, Bacardi (Bacardi ya Pitori), Mnike, Bhebha, Kilimanjaro, Tshwala Bam, Dakiwe, Zekethe.
+- Styles and scene words: Amapiano, sgija (a subgenre, not a step), soulful, tech, groove, yanos.
 - Production vocabulary: log drum, shaker, piano chords, bassline.
+- Common mix-up: Bhenga is a Gqom dance from Durban, not Amapiano. Keep it in a context entry so learners do not mislabel it.
 
-The first curation session should confirm spelling, aliases, and which clips actually teach the move. Anything ambiguous stays in draft.
+The first curation session should confirm spelling, aliases, sources, and which clips actually teach the move. Anything ambiguous stays in draft. The glossary phase ships definitions and sources first; clips and momentum profiles come later.
