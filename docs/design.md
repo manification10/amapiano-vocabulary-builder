@@ -159,6 +159,7 @@ A video can demonstrate several steps, and a step needs videos from several peop
 ### 7.1 Constraints
 
 - There is no general-purpose, keyless TikTok search API. Scraping search results is brittle and against the platform's terms.
+- Discovery therefore uses public web search, creator profiles, and links people share. The agent may assemble a candidate list, but a human curates the final set and verifies every URL before it enters the repo.
 - TikTok oEmbed (`https://www.tiktok.com/oembed?url=<video-url>`) is public and keyless. It returns the author, title, and thumbnail for a public video.
 - The official Display API requires app registration and user authorization. It is not worth it for an MVP.
 - Videos get deleted, made private, or region locked. Metadata must be cached and the UI must degrade gracefully.
@@ -166,7 +167,7 @@ A video can demonstrate several steps, and a step needs videos from several peop
 
 ### 7.2 Curation flow (M1)
 
-1. Curator finds a clip on TikTok and copies the share URL.
+1. Discovery: find a candidate through web search, a creator profile, a shared link, or a tip. Copy the share URL.
 2. Runs `npm run curate -- <url>`.
 3. The script fetches oEmbed metadata, derives `videoId`, and writes a draft YAML file with `status: draft`.
 4. Curator fills in `terms`, timestamps, focus, and notes in the editor.
@@ -193,7 +194,7 @@ AI assistance is allowed for drafting metadata (caption cleanup, suggested tags,
 ### In scope
 
 - Static, mobile-first site with home, term pages, category and tag browse, creator browse (M2), about, and search.
-- 20 to 30 curated terms at launch, each with at least one video, and the top 10 with at least two creators.
+- 20 to 30 curated entries at launch, mostly dance steps plus a five-term production and slang glossary, each with at least one video, and the top 10 with at least two creators.
 - TikTok embeds behind a click-to-load facade, with thumbnail, creator, caption, and original link.
 - Timestamp chips per video, with clip focus and notes.
 - Build-time validation and a working contribution flow via pull requests.
@@ -255,7 +256,7 @@ docs/
 
 Data flow is build-time: content files are validated, term pages query related videos and clips, Pagefind indexes the output, and the deploy uploads static files. No runtime database, no server secrets.
 
-Deploy target is an open question. GitHub Pages is the zero-extra-account default; Cloudflare Pages or Vercel give better previews and custom domains. The build should stay host-agnostic.
+Deploy target: GitHub Pages, as a project site at `https://manification10.github.io/amappiano-vocabulary-builder/`. The Astro config uses that base path, and all internal links must be relative or prefixed with `import.meta.env.BASE_URL`. A custom domain can replace it later without changing the build.
 
 ## 10. UX flows
 
@@ -368,15 +369,22 @@ M4: learning
 - Naming confusion between Amappiano and Amapiano. Use both in metadata and search synonyms; explain the brand choice on the about page.
 - TikTok embed fragility. Click-to-load facade, thumbnail fallback, original link, and a periodic availability check.
 
-## 16. Open questions
+## 16. Decisions
 
-1. Launch vocabulary: dance steps only, or steps plus a small production and slang glossary? Recommendation: dance steps plus 5 glossary terms.
-2. Audience: beginner dancers, fans decoding terms, or both? Recommendation: beginner dancers first, with definitions a fan can still understand.
-3. Seed content: will you supply the first 5 to 10 TikTok links, or should the agent research candidate videos for your approval? TikTok search is not reliably accessible without scraping, so links from you are the fastest path.
-4. Stack: Astro static (recommended) or Next.js or plain React?
-5. Deploy: GitHub Pages (zero extra account), Cloudflare Pages, or Vercel? Custom domain now or later?
-6. Brand spelling: keep Amappiano as the product name and treat Amapiano as the genre alias? Recommendation: yes.
-7. Repo visibility: it is currently public. Keep it public from day one, or go private until the first content is ready?
+Resolved on 2026-12-13:
+
+1. Launch vocabulary: dance steps plus a five-term production and slang glossary.
+2. Audience: beginner dancers first, with definitions a fan can still understand.
+3. Seed content: the agent researches candidate videos through public web search, verifies each URL with oEmbed, and presents a shortlist. A human approves before anything is published.
+4. Stack: Astro 5 static site with TypeScript and Tailwind.
+5. Deploy: GitHub Pages as a project site, with a custom domain as a later option.
+6. Brand spelling: Amappiano is the product name; Amapiano is the genre alias used in metadata and search.
+7. Repo visibility: public from day one.
+
+Still open:
+
+- Custom domain timing and name.
+- Who besides the owner reviews content PRs.
 
 ## 17. Appendix: candidate seed terms to verify
 
