@@ -87,6 +87,17 @@ summary: One sentence definition.
 origin: Optional region or scene note.
 tags: [footwork, challenge]
 related: [bacardi]
+sources:
+  - label: Source title
+    publisher: Publisher
+    date: 2026-12-13
+    url: https://example.com/source
+videos:
+  - label: Short video label
+    platform: tiktok
+    url: https://www.tiktok.com/@creator/video/7234567890123456789
+    creator: "@creator"
+    note: Optional context or caveat.
 ---
 Longer notes, caveats, and history in Markdown.
 ```
@@ -95,7 +106,9 @@ Rules:
 
 - `slug` comes from the filename and never changes once published. Aliases cover renames.
 - `summary` is at most 200 characters.
-- A `published` dance-step needs at least two active videos from two different creators.
+- A published entry needs at least one credible source. Phase 1 seed entries use three.
+- `videos` is optional in Phase 1 and holds links only. Phase 2 moves video records into the separate collection below.
+- Phase 1 seed dance-steps aim for at least two links from different creators. Phase 2 enforces active-video coverage.
 - Difficulty rubric is defined once, so 2 means the same thing across entries.
 
 ### 6.2 Video
@@ -195,10 +208,10 @@ The project ships in phases. The current build is Phase 1 only.
 
 ### Phase 1: glossary (current build)
 
-- Terms with aliases, category, short definition, notes, and cited sources.
+- Terms with aliases, category, short definition, origin, notes, and cited sources.
 - Static pages, search and category filters, and an about page.
-- 10 to 15 sourced seed entries. Videos are not required yet.
-- Build-time schema validation and PR-based contributions.
+- 10 to 15 sourced seed entries, with verified video links where available. Links only; no embeds yet.
+- Build-time schema validation, CI build checks, and PR-based contributions.
 
 ### Later phases
 
@@ -390,12 +403,12 @@ Resolved on 2026-12-13:
 
 1. Launch vocabulary: dance steps plus a five-term production and slang glossary.
 2. Audience: beginner dancers first, with definitions a fan can still understand.
-3. Seed content: the agent researches candidate videos through public web search, verifies each URL with oEmbed, and presents a shortlist. A human approves before anything is published.
-4. Stack: Astro 5 static site with TypeScript and Tailwind.
+3. Seed content: the agent researches candidate terms and videos through public web search, verifies each source and video URL, and presents a shortlist. A human approves before anything is published.
+4. Stack: Astro 5 static site with TypeScript and a small hand-written CSS layer. Tailwind is deferred.
 5. Deploy: GitHub Pages as a project site, with a custom domain as a later option.
 6. Brand spelling: Amappiano is the product name; Amapiano is the genre alias used in metadata and search.
 7. Repo visibility: public from day one.
-8. Immediate build: glossary only. Terms, definitions, and sources ship first; videos, breakdowns, momentum profiles, and origin profiles are phased.
+8. Immediate build: glossary only. Terms, definitions, sources, and verified video links ship first; embeds, breakdowns, momentum profiles, and origin profiles are phased.
 
 Still open:
 
@@ -404,11 +417,15 @@ Still open:
 
 ## 17. Appendix: candidate seed terms to verify
 
-These are research leads, not definitions. Each must be confirmed with multiple creator videos before publishing.
+These are research leads, not definitions. Each must be confirmed with credible sources before publishing. Video links are added where verified.
 
-- Dance steps and challenges: Pouncing Cat, Bacardi (Bacardi ya Pitori), Mnike, Bhebha, Kilimanjaro, Tshwala Bam, Dakiwe, Zekethe.
-- Styles and scene words: Amapiano, sgija (a subgenre, not a step), soulful, tech, groove, yanos.
-- Production vocabulary: log drum, shaker, piano chords, bassline.
-- Common mix-up: Bhenga is a Gqom dance from Durban, not Amapiano. Keep it in a context entry so learners do not mislabel it.
+Phase 1 published seeds:
 
-The first curation session should confirm spelling, aliases, sources, and which clips actually teach the move. Anything ambiguous stays in draft. The glossary phase ships definitions and sources first; clips and momentum profiles come later.
+- Dance steps and challenges: Pouncing Cat, Mnike, Bhebha, Kilimanjaro, Tshwala Bam.
+- Styles and scene words: Amapiano, Bacardi (Bacardi ya Pitori), sgija (a subgenre, not a step), yanos.
+- Production vocabulary: log drum.
+- Common mix-up: Bhenga is a Gqom dance from Durban, not Amapiano. It is published as a culture entry so learners do not mislabel it.
+
+Remaining candidates: Dakiwe, Zekethe, soulful, tech, groove, shaker, piano chords, bassline.
+
+The first curation session should confirm spelling, aliases, sources, and which clips actually teach the move. Anything ambiguous stays in draft. The glossary phase ships definitions, sources, and video links first; embeds, clips, and momentum profiles come later.
