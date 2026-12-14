@@ -1,4 +1,4 @@
-# Amappiano Vocabulary Builder: MVP Design
+# Amapiano Vocabulary Builder: MVP Design
 
 Status: draft for review
 Author: Ananya Paul
@@ -6,11 +6,11 @@ Date: 2026-12-13
 
 ## 1. Summary
 
-Amappiano Vocabulary Builder is a video-first dictionary of Amapiano steps and vocabulary. Each entry is a term (a step, move, or scene word) that gathers clips from multiple creators, plus optional timestamped breakdowns of those clips so a learner can see exactly which moment matters.
+Amapiano Vocabulary Builder is a video-first dictionary of Amapiano steps and vocabulary. Each entry is a term (a step, move, or scene word) that gathers clips from multiple creators, plus optional timestamped breakdowns of those clips so a learner can see exactly which moment matters.
 
 The content comes primarily from TikTok because that is where the steps are demonstrated, named, and remixed first. The product is a curation layer on top of those videos: it does not rehost or download them, it credits the creators, and it makes the knowledge searchable and teachable.
 
-The name uses "Amappiano" as the product brand. The genre is conventionally spelled "Amapiano", so the site should include both spellings in titles, metadata, and search synonyms.
+The project uses the standard genre spelling "Amapiano" throughout. Common variants and misspellings stay as search aliases, not alternate brand names.
 
 ## 2. Problem and insight
 
@@ -284,7 +284,7 @@ docs/
 
 Data flow is build-time: content files are validated, term pages query related videos and clips, Pagefind indexes the output, and the deploy uploads static files. No runtime database, no server secrets.
 
-Deploy target: GitHub Pages, as a project site at `https://manification10.github.io/amappiano-vocabulary-builder/`. The Astro config uses that base path, and all internal links must be relative or prefixed with `import.meta.env.BASE_URL`. A custom domain can replace it later without changing the build.
+Deploy target: GitHub Pages, as a project site at `https://manification10.github.io/amapiano-vocabulary-builder/`. The Astro config uses that base path, and all internal links must be relative or prefixed with `import.meta.env.BASE_URL`. A custom domain can replace it later without changing the build.
 
 ## 10. UX flows
 
@@ -394,7 +394,7 @@ M4: learning
 - Taxonomy drift and duplicate names. Canonical slugs, aliases, a review step, and a "merge terms" note in CONTRIBUTING.md.
 - Definition accuracy. Multiple creators per term, show sources, invite corrections, and avoid claims the clips do not support.
 - Scope creep into a social app. Milestones and non-goals are explicit. Accounts and feeds are not MVP.
-- Naming confusion between Amappiano and Amapiano. Use both in metadata and search synonyms; explain the brand choice on the about page.
+- Spelling drift in search. Keep common misspellings as aliases in search and content metadata; canonical names use the standard genre spelling.
 - TikTok embed fragility. Click-to-load facade, thumbnail fallback, original link, and a periodic availability check.
 
 ## 16. Decisions
@@ -406,7 +406,7 @@ Resolved on 2026-12-13:
 3. Seed content: the agent researches candidate terms and videos through public web search, verifies each source and video URL, and presents a shortlist. A human approves before anything is published.
 4. Stack: Astro 5 static site with TypeScript and a small hand-written CSS layer. Tailwind is deferred.
 5. Deploy: GitHub Pages as a project site, with a custom domain as a later option.
-6. Brand spelling: Amappiano is the product name; Amapiano is the genre alias used in metadata and search.
+6. Name and spelling: Amapiano Vocabulary Builder; use the standard genre spelling everywhere, with common misspellings as search aliases.
 7. Repo visibility: public from day one.
 8. Immediate build: glossary only. Terms, definitions, sources, and verified video links ship first; embeds, breakdowns, momentum profiles, and origin profiles are phased.
 

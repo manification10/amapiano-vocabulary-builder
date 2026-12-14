@@ -1,8 +1,8 @@
-# Amappiano Vocabulary Builder
+# Amapiano Vocabulary Builder
 
 A sourced glossary of Amapiano dance steps, styles, production terms, and scene slang. Phase 1 ships definitions, aliases, cited sources, and links to demonstration videos. Embeds, clip breakdowns, momentum, and origin profiles follow in later phases.
 
-Live site: `https://manification10.github.io/amappiano-vocabulary-builder/`
+Live site: `https://manification10.github.io/amapiano-vocabulary-builder/`
 
 ## Local development
 
@@ -28,8 +28,8 @@ Entries live in `src/content/terms/*.md` and validate against `src/content.confi
 
 ## Deploy
 
-GitHub Actions runs checks on pull requests and deploys `main` to GitHub Pages. The Astro site uses the project base path `/amappiano-vocabulary-builder`.
+GitHub Actions runs checks on pull requests and deploys `main` to GitHub Pages. The Astro site uses the project base path `/amapiano-vocabulary-builder`.
 
 ## Design
 
-The phased design and content model are in `docs/design.md` on the `design/mvp` branch, tracked in PR #1.
+The phased design and content model are in `docs/design.md`.

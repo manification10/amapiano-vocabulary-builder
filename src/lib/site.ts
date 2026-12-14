@@ -1,9 +1,9 @@
 export const site = {
-  name: 'Amappiano Vocabulary Builder',
-  shortName: 'Amappiano',
+  name: 'Amapiano Vocabulary Builder',
+  shortName: 'Amapiano',
   description:
     'A sourced glossary of Amapiano dance steps, styles, production terms, and scene slang.',
-  repo: 'https://github.com/manification10/amappiano-vocabulary-builder',
+  repo: 'https://github.com/manification10/amapiano-vocabulary-builder',
 };
 
 export const categories = [
