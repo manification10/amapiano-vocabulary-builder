@@ -23,6 +23,36 @@ const relatedTerms = related.flatMap((id) => {
   return term ? [term] : [];
 });
 
+function youtubeId(url: string) {
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes('youtu.be')) return u.pathname.slice(1).replace(/\/$/, '');
+    const v = u.searchParams.get('v');
+    if (v) return v;
+    const m = u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/);
+    return m?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function tiktokId(url: string) {
+  const m = url.match(/\/video\/(\d+)/);
+  return m?.[1] ?? null;
+}
+
+const videoEmbeds = videos.map((video) => {
+  const yt = youtubeId(video.url);
+  const tt = tiktokId(video.url);
+  if (yt) {
+    return { ...video, kind: 'youtube' as const, embedUrl: `https://www.youtube-nocookie.com/embed/${yt}` };
+  }
+  if (tt) {
+    return { ...video, kind: 'tiktok' as const, embedUrl: `https://www.tiktok.com/embed/v2/${tt}` };
+  }
+  return { ...video, kind: 'link' as const, embedUrl: null };
+});
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'DefinedTerm',
@@ -84,22 +114,39 @@ const jsonLd = {
         </div>
 
         <aside class="term-aside" aria-label="Sources and videos">
-          {videos.length > 0 && (
+          {videoEmbeds.length > 0 && (
             <section class="aside-card" aria-labelledby="watch-heading">
               <h2 id="watch-heading">Watch</h2>
-              <p class="aside-note">Links open the original post. Nothing is rehosted here.</p>
-              <ul class="video-list">
-                {videos.map((video) => (
-                  <li>
-                    <a href={video.url} rel="noopener noreferrer" target="_blank">
-                      <span class={`platform platform-${video.platform}`}>{video.platform}</span>
-                      <span class="video-label">{video.label}</span>
-                      {video.creator && <span class="video-creator">by {video.creator}</span>}
+              <p class="aside-note">Videos play from the original platform. Nothing is rehosted here.</p>
+              <div class="video-embeds">
+                {videoEmbeds.map((video) => (
+                  <figure class="video-embed">
+                    {video.embedUrl ? (
+                      <div class={`embed-frame embed-${video.kind}`}>
+                        <iframe
+                          src={video.embedUrl}
+                          title={video.label}
+                          loading="lazy"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowfullscreen
+                        ></iframe>
+                      </div>
+                    ) : (
+                      <a class="embed-fallback" href={video.url} rel="noopener noreferrer" target="_blank">
+                        Open video
+                      </a>
+                    )}
+                    <figcaption class="embed-caption">
+                      <a href={video.url} rel="noopener noreferrer" target="_blank">
+                        <span class={`platform platform-${video.platform}`}>{video.platform}</span>
+                        <span class="video-label">{video.label}</span>
+                        {video.creator && <span class="video-creator">by {video.creator}</span>}
+                      </a>
                       {video.note && <span class="video-note">{video.note}</span>}
-                    </a>
-                  </li>
+                    </figcaption>
+                  </figure>
                 ))}
-              </ul>
+              </div>
             </section>
           )}
 
@@ -122,12 +169,7 @@ const jsonLd = {
             </ul>
           </section>
 
-          <section class="aside-card aside-card-soft">
-            <h2>Momentum and origin</h2>
-            <p>
-              A fuller profile of where this term came from and how it spread is planned for Phase 3.
-            </p>
-          </section>
+
         </aside>
       </div>
 

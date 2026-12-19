@@ -22,7 +22,13 @@ const canonical = new URL(Astro.url.pathname, siteOrigin).toString();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={path('favicon.svg')} type="image/svg+xml" />
-    <meta name="theme-color" content="#f6f0e6" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Teko:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="theme-color" content="#0d0d0d" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -51,7 +57,7 @@ const canonical = new URL(Astro.url.pathname, siteOrigin).toString();
           </span>
           <span class="wordmark-text">
             <span class="wordmark-name">Amapiano</span>
-            <span class="wordmark-sub">Vocabulary Builder</span>
+            <span class="wordmark-sub">Vocabulary</span>
           </span>
         </a>
 
@@ -69,7 +75,7 @@ const canonical = new URL(Astro.url.pathname, siteOrigin).toString();
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <p><strong>Amapiano Vocabulary Builder.</strong> A sourced glossary for Amapiano dance and culture.</p>
+        <p><strong>Amapiano Vocabulary.</strong> A sourced glossary for Amapiano dance and culture.</p>
         <p class="footer-note">Videos link to their original creators. Nothing is rehosted.</p>
       </div>
     </footer>

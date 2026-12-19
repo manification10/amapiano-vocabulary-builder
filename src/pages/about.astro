@@ -5,15 +5,15 @@ import { categories, path, site } from '../lib/site';
 
 <BaseLayout
   title="About"
-  description="How the Amapiano Vocabulary Builder is sourced, what Phase 1 includes, and how credit and corrections work."
+  description="How the Amapiano Vocabulary is sourced, what it includes, and how credit and corrections work."
 >
   <article class="page">
     <div class="wrap page-narrow prose">
       <p class="eyebrow">About</p>
       <h1>A glossary built in public.</h1>
       <p class="lede">
-        Amapiano Vocabulary Builder is a sourced vocabulary project for Amapiano dance and culture. It
-        starts with the words people use, not with viral clips stripped of context.
+        Amapiano Vocabulary is a sourced glossary for Amapiano dance and culture. It starts with
+        the words people use, not with viral clips stripped of context.
       </p>
 
       <h2>About the name</h2>
@@ -22,11 +22,11 @@ import { categories, path, site } from '../lib/site';
         and misspellings stay as search aliases, but canonical names and titles use the standard spelling.
       </p>
 
-      <h2>What Phase 1 includes</h2>
+      <h2>What it includes</h2>
       <p>
         A searchable glossary of {categories.length} categories: dance steps, styles, production
         terms, slang, and culture. Each published entry has a plain-language summary, aliases where
-        they exist, at least one credible source, and optional links to demonstration videos.
+        they exist, at least one credible source, and links to demonstration videos when available.
       </p>
       <ul>
         {categories.map((category) => (
@@ -34,12 +34,6 @@ import { categories, path, site } from '../lib/site';
         ))}
       </ul>
 
-      <h2>What is not here yet</h2>
-      <p>
-        Phase 1 does not include embedded videos, clip timing, or full momentum and origin profiles.
-        Those arrive in later phases. A term can be published without a video; a video never
-        substitutes for a source.
-      </p>
 
       <h2>Sourcing standard</h2>
       <p>

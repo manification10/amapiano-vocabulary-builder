@@ -1,6 +1,6 @@
-# Amapiano Vocabulary Builder
+# Amapiano Vocabulary
 
-A sourced glossary of Amapiano dance steps, styles, production terms, and scene slang. Phase 1 ships definitions, aliases, cited sources, and links to demonstration videos. Embeds, clip breakdowns, momentum, and origin profiles follow in later phases.
+A sourced glossary of Amapiano dance steps, styles, production terms, and scene slang. Each entry includes a plain-language definition, aliases, cited sources, and links to original demonstration videos.
 
 Live site: `https://manification10.github.io/amapiano-vocabulary-builder/`
 
@@ -21,7 +21,7 @@ npm run build
 
 Entries live in `src/content/terms/*.md` and validate against `src/content.config.ts`.
 
-- Every published entry needs at least one credible source. The current seed set uses three per entry.
+- Every published entry needs at least one credible source.
 - Video links point to the original creator. Nothing is rehosted.
 - Categories: `dance-step`, `style`, `production`, `slang`, `culture`.
 - Aliases cover alternate spellings and common names.
@@ -32,4 +32,4 @@ GitHub Actions runs checks on pull requests and deploys `main` to GitHub Pages. 
 
 ## Design
 
-The phased design and content model are in `docs/design.md`.
+The design and content model are in `docs/design.md`.

@@ -1,4 +1,4 @@
-# Amapiano Vocabulary Builder: MVP Design
+# Amapiano Vocabulary: Design
 
 Status: draft for review
 Author: Ananya Paul
@@ -6,7 +6,7 @@ Date: 2026-12-13
 
 ## 1. Summary
 
-Amapiano Vocabulary Builder is a video-first dictionary of Amapiano steps and vocabulary. Each entry is a term (a step, move, or scene word) that gathers clips from multiple creators, plus optional timestamped breakdowns of those clips so a learner can see exactly which moment matters.
+Amapiano Vocabulary is a sourced glossary of Amapiano steps and vocabulary. Each entry gathers a plain-language definition, aliases, cited sources, and links to original clips from creators.
 
 The content comes primarily from TikTok because that is where the steps are demonstrated, named, and remixed first. The product is a curation layer on top of those videos: it does not rehost or download them, it credits the creators, and it makes the knowledge searchable and teachable.
 
@@ -106,9 +106,9 @@ Rules:
 
 - `slug` comes from the filename and never changes once published. Aliases cover renames.
 - `summary` is at most 200 characters.
-- A published entry needs at least one credible source. Phase 1 seed entries use three.
-- `videos` is optional in Phase 1 and holds links only. Phase 2 moves video records into the separate collection below.
-- Phase 1 seed dance-steps aim for at least two links from different creators. Phase 2 enforces active-video coverage.
+- A published entry needs at least one credible source.
+- `videos` is optional and holds links only (embeds can be rendered on term pages).
+- Dance-step entries should aim for links from different creators when available.
 - Difficulty rubric is defined once, so 2 means the same thing across entries.
 
 ### 6.2 Video
@@ -204,9 +204,9 @@ AI assistance is allowed for drafting metadata (caption cleanup, suggested tags,
 
 ## 8. Delivery phases and current scope
 
-The project ships in phases. The current build is Phase 1 only.
+The glossary is the core product; richer media/origin profiles can follow later.
 
-### Phase 1: glossary (current build)
+### Current scope: glossary
 
 - Terms with aliases, category, short definition, origin, notes, and cited sources.
 - Static pages, search and category filters, and an about page.
@@ -406,7 +406,7 @@ Resolved on 2026-12-13:
 3. Seed content: the agent researches candidate terms and videos through public web search, verifies each source and video URL, and presents a shortlist. A human approves before anything is published.
 4. Stack: Astro 5 static site with TypeScript and a small hand-written CSS layer. Tailwind is deferred.
 5. Deploy: GitHub Pages as a project site, with a custom domain as a later option.
-6. Name and spelling: Amapiano Vocabulary Builder; use the standard genre spelling everywhere, with common misspellings as search aliases.
+6. Name and spelling: Amapiano Vocabulary; use the standard genre spelling everywhere, with common misspellings as search aliases.
 7. Repo visibility: public from day one.
 8. Immediate build: glossary only. Terms, definitions, sources, and verified video links ship first; embeds, breakdowns, momentum profiles, and origin profiles are phased.
 
@@ -419,7 +419,7 @@ Still open:
 
 These are research leads, not definitions. Each must be confirmed with credible sources before publishing. Video links are added where verified.
 
-Phase 1 published seeds:
+Published seed entries:
 
 - Dance steps and challenges: Pouncing Cat, Mnike, Bhebha, Kilimanjaro, Tshwala Bam.
 - Styles and scene words: Amapiano, Bacardi (Bacardi ya Pitori), sgija (a subgenre, not a step), yanos.

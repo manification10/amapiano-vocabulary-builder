@@ -1,5 +1,5 @@
 export const site = {
-  name: 'Amapiano Vocabulary Builder',
+  name: 'Amapiano Vocabulary',
   shortName: 'Amapiano',
   description:
     'A sourced glossary of Amapiano dance steps, styles, production terms, and scene slang.',
